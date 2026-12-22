@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import api from '../../services/api'
-import './style.css'
+import '../auth.css'
 
-function Login({ onLogin }) {
+function Login({ onLogin, onShowRegister, registered }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -10,6 +10,7 @@ function Login({ onLogin }) {
 
   async function handleLogin(event) {
     event.preventDefault()
+
     setError('')
     setLoading(true)
 
@@ -20,21 +21,29 @@ function Login({ onLogin }) {
       })
 
       onLogin(response.data)
-
     } catch (error) {
-      setError(error.response?.data?.message || 'Unable to sign in')
+      setError(
+        error.response?.data?.message || 'Unable to sign in'
+      )
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <main className='login-page'>
-      <form className='login-form' onSubmit={handleLogin}>
+    <main className='auth-page'>
+      <form className='auth-form' onSubmit={handleLogin}>
         <h1>GENOAH</h1>
         <h2>Sign in</h2>
 
+        {registered && (
+          <p className='auth-success' role='status'>
+            Account created successfully. Please sign in.
+          </p>
+        )}
+
         <label htmlFor='email'>Email</label>
+
         <input
           id='email'
           type='email'
@@ -46,6 +55,7 @@ function Login({ onLogin }) {
         />
 
         <label htmlFor='password'>Password</label>
+
         <input
           id='password'
           type='password'
@@ -56,11 +66,25 @@ function Login({ onLogin }) {
           required
         />
 
-        {error && <p className='login-error' role='alert'>{error}</p>}
+        {error && (
+          <p className='auth-error' role='alert'>{error}</p>
+        )}
 
         <button type='submit' disabled={loading}>
           {loading ? 'Signing in...' : 'Sign in'}
         </button>
+
+        <div className='auth-switch'>
+          <span>Don't have an account?</span>
+
+          <button
+            type='button'
+            className='auth-link'
+            onClick={onShowRegister}
+          >
+            Create account
+          </button>
+        </div>
       </form>
     </main>
   )

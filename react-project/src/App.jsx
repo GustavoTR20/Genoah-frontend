@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import Home from './pages/home'
 import Login from './pages/login'
+import Register from './pages/register'
 import api from './services/api'
 
 function App() {
   const [user, setUser] = useState(null)
+  const [showRegister, setShowRegister] = useState(false)
+  const [registered, setRegistered] = useState(false)
 
   function handleLogin(data) {
     api.defaults.headers.common.Authorization = `Bearer ${data.token}`
@@ -12,7 +15,34 @@ function App() {
     setUser(data.user)
   }
 
-  return user ? <Home /> : <Login onLogin={handleLogin} />
+  function handleRegistered() {
+    setRegistered(true)
+    setShowRegister(false)
+  }
+
+  if (user) {
+    return <Home />
+  }
+
+  if (showRegister) {
+    return (
+      <Register
+        onRegistered={handleRegistered}
+        onShowLogin={() => setShowRegister(false)}
+      />
+    )
+  }
+
+  return (
+    <Login
+      onLogin={handleLogin}
+      registered={registered}
+      onShowRegister={() => {
+        setRegistered(false)
+        setShowRegister(true)
+      }}
+    />
+  )
 }
 
 export default App
