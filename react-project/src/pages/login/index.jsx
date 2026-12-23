@@ -2,7 +2,7 @@ import { useState } from 'react'
 import api from '../../services/api'
 import '../auth.css'
 
-function Login({ onLogin, onShowRegister, registered }) {
+function Login({ onLogin, onShowRegister, registered, sessionExpired }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -36,6 +36,11 @@ function Login({ onLogin, onShowRegister, registered }) {
         <h1>GENOAH</h1>
         <h2>Sign in</h2>
 
+        {sessionExpired && (
+          <p className='auth-error' role='alert'>
+            Your session has expired. Please sign in again.
+          </p>
+        )}
         {registered && (
           <p className='auth-success' role='status'>
             Account created successfully. Please sign in.

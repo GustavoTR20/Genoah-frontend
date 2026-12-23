@@ -6,6 +6,12 @@ import Topbar from '../../components/topbar'
 import SubscriptionTable from '../../components/subscriptionTable'
 import Footer from '../../components/footer'
 
+function handleSubscriptionError(error) {
+  if (error.response?.status !== 401) {
+    console.error('Unable to complete subscription request')
+  }
+}
+
 function Home({ user, onLogout }) {
   const [subscriptions, setSubscriptions] = useState([])
   const [search, setSearch] = useState('')
@@ -59,14 +65,14 @@ function Home({ user, onLogout }) {
     inputCategory.current.value = ''
     inputStatus.current.value = ''
 
-    getSubscriptions()
+    await getSubscriptions()
     setShowForm(false)
   }
 
   async function deleteSubscription(id) {
     await api.delete(`/subscriptions/${id}`)
 
-    getSubscriptions()
+    await getSubscriptions()
   }
 
   useEffect(() => {
@@ -75,7 +81,7 @@ function Home({ user, onLogout }) {
       setSubscriptions(subscriptionsFromApi.data)
     }
 
-    loadSubscriptions()
+    loadSubscriptions().catch(handleSubscriptionError)
   }, [])
 
   const activeSubscriptionsList = subscriptions.filter(
@@ -136,7 +142,7 @@ function Home({ user, onLogout }) {
               <option value='Cancelled'>Cancelled</option>
             </select>
 
-            <button type='button' onClick={createSubscription}> Add Subscription</button>
+            <button type='button' onClick={() => createSubscription().catch(handleSubscriptionError)}> Add Subscription</button>
           </form>
         )}
 
@@ -145,7 +151,7 @@ function Home({ user, onLogout }) {
           statusFilter={statusFilter}
           setStatusFilter={setStatusFilter}
           editSubscription={editSubscription}
-          deleteSubscription={deleteSubscription} />
+          deleteSubscription={(id) => deleteSubscription(id).catch(handleSubscriptionError)} />
 
         <Footer
           totalMonthlyCost={totalMonthlyCost}
