@@ -5,6 +5,7 @@ import Sidebar from '../../components/sidebar'
 import Topbar from '../../components/topbar'
 import SubscriptionTable from '../../components/subscriptionTable'
 import Footer from '../../components/footer'
+import Dashboard from '../dashboard'
 
 function handleSubscriptionError(error) {
   if (error.response?.status !== 401) {
@@ -16,8 +17,9 @@ function Home({ user, onLogout }) {
   const [subscriptions, setSubscriptions] = useState([])
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
-  const [editingId, setEditingId] = useState(null)
+  const [editingSubscription, setEditingSubscription] = useState(null)
   const [showForm, setShowForm] = useState(false)
+  const [activePage, setActivePage] = useState('subscriptions')
 
   const inputServiceName = useRef()
   const inputMonthlyPrice = useRef()
@@ -32,15 +34,13 @@ function Home({ user, onLogout }) {
   }
 
   function editSubscription(subscription) {
-    inputServiceName.current.value = subscription.serviceName
-    inputMonthlyPrice.current.value = subscription.monthlyPrice
-    inputAccountEmail.current.value = subscription.accountEmail
-    inputCategory.current.value = subscription.category
-    inputStatus.current.value = subscription.status
-
-    setEditingId(subscription.id)
-
+    setEditingSubscription(subscription)
     setShowForm(true)
+  }
+
+  function handleShowForm(value) {
+    setEditingSubscription(null)
+    setShowForm(value)
   }
 
   async function createSubscription() {
@@ -52,21 +52,19 @@ function Home({ user, onLogout }) {
       status: inputStatus.current.value
     }
 
-    if (editingId) {
-      await api.put(`/subscriptions/${editingId}`, subscriptionData)
-      setEditingId(null)
+    if (editingSubscription) {
+      await api.put(
+        `/subscriptions/${editingSubscription.id}`,
+        subscriptionData
+      )
     } else {
       await api.post('/subscriptions', subscriptionData)
     }
 
-    inputServiceName.current.value = ''
-    inputMonthlyPrice.current.value = ''
-    inputAccountEmail.current.value = ''
-    inputCategory.current.value = ''
-    inputStatus.current.value = ''
+    setEditingSubscription(null)
+    setShowForm(false)
 
     await getSubscriptions()
-    setShowForm(false)
   }
 
   async function deleteSubscription(id) {
@@ -78,6 +76,7 @@ function Home({ user, onLogout }) {
   useEffect(() => {
     async function loadSubscriptions() {
       const subscriptionsFromApi = await api.get('/subscriptions')
+
       setSubscriptions(subscriptionsFromApi.data)
     }
 
@@ -100,65 +99,136 @@ function Home({ user, onLogout }) {
 
   const filteredSubscriptions = subscriptions.filter(
     (subscription) => {
+      const matchesSearch = subscription.serviceName
+        .toLowerCase()
+        .includes(search.toLowerCase())
 
-      const matchesSearch = subscription.serviceName.toLowerCase().includes(search.toLowerCase())
-
-      const matchesStatus = statusFilter === 'All' ? true : subscription.status === statusFilter
+      const matchesStatus =
+        statusFilter === 'All'
+          ? true
+          : subscription.status === statusFilter
 
       return matchesSearch && matchesStatus
     }
   )
 
+  function handleNavigation(page) {
+    if (page === activePage) return
+
+    setShowForm(false)
+    setEditingSubscription(null)
+    setActivePage(page)
+  }
+
   return (
     <div className='app-layout'>
-      <Sidebar user={user} onLogout={onLogout} />
+      <Sidebar
+        user={user}
+        onLogout={onLogout}
+        activePage={activePage}
+        onNavigate={handleNavigation}
+      />
 
-      <main className='container'>
-        <Topbar showForm={showForm} setShowForm={setShowForm} />
-
-        <input className='search-input' placeholder='Search subscriptions...' type='text' value={search} onChange={(event) =>
-          setSearch(event.target.value)} />
-        {showForm && (
-
-          <form>
-            <input placeholder='Service Name' name='serviceName' type='text' ref={inputServiceName} />
-            <input placeholder='Monthly Price' name='monthlyPrice' type='number' ref={inputMonthlyPrice} />
-            <input placeholder='Account Email' name='accountEmail' type='email' ref={inputAccountEmail} />
-
-            <select ref={inputCategory} defaultValue=''>
-              <option value='' disabled> Select Category</option>
-              <option value='Streaming'>Streaming</option>
-              <option value='Music'>Music</option>
-              <option value='Cloud'>Cloud</option>
-              <option value='Fitness'>Fitness</option>
-              <option value='Software'>Software</option>
-              <option value='Education'>Education</option>
-            </select>
-
-            <select ref={inputStatus} defaultValue=''>
-              <option value='' disabled>Select Status </option>
-              <option value='Active'>Active</option>
-              <option value='Paused'>Paused</option>
-              <option value='Cancelled'>Cancelled</option>
-            </select>
-
-            <button type='button' onClick={() => createSubscription().catch(handleSubscriptionError)}> Add Subscription</button>
-          </form>
-        )}
-
-        <SubscriptionTable
-          filteredSubscriptions={filteredSubscriptions}
-          statusFilter={statusFilter}
-          setStatusFilter={setStatusFilter}
-          editSubscription={editSubscription}
-          deleteSubscription={(id) => deleteSubscription(id).catch(handleSubscriptionError)} />
-
-        <Footer
+      {activePage === 'dashboard' ? (
+        <Dashboard
+          subscriptions={subscriptions}
           totalMonthlyCost={totalMonthlyCost}
-          activeSubscriptions={activeSubscriptions}
-          annualCost={annualCost} />
+          annualCost={annualCost}
+        />
+      ) : (
+        <main className='container'>
+          <Topbar
+            showForm={showForm}
+            setShowForm={handleShowForm}
+          />
 
-      </main>
+          <input
+            className='search-input'
+            placeholder='Search subscriptions...'
+            type='text'
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+
+          {showForm && (
+            <form key={editingSubscription?.id || 'new'}>
+              <input
+                placeholder='Service Name'
+                name='serviceName'
+                type='text'
+                ref={inputServiceName}
+                defaultValue={editingSubscription?.serviceName || ''}
+              />
+
+              <input
+                placeholder='Monthly Price'
+                name='monthlyPrice'
+                type='number'
+                ref={inputMonthlyPrice}
+                defaultValue={editingSubscription?.monthlyPrice ?? ''}
+              />
+
+              <input
+                placeholder='Account Email'
+                name='accountEmail'
+                type='email'
+                ref={inputAccountEmail}
+                defaultValue={editingSubscription?.accountEmail || ''}
+              />
+
+              <select
+                ref={inputCategory}
+                defaultValue={editingSubscription?.category || ''}
+              >
+                <option value='' disabled>Select Category</option>
+                <option value='Streaming'>Streaming</option>
+                <option value='Music'>Music</option>
+                <option value='Cloud'>Cloud</option>
+                <option value='Fitness'>Fitness</option>
+                <option value='Software'>Software</option>
+                <option value='Education'>Education</option>
+              </select>
+
+              <select
+                ref={inputStatus}
+                defaultValue={editingSubscription?.status || ''}
+              >
+                <option value='' disabled>Select Status</option>
+                <option value='Active'>Active</option>
+                <option value='Paused'>Paused</option>
+                <option value='Cancelled'>Cancelled</option>
+              </select>
+
+              <button
+                type='button'
+                onClick={() =>
+                  createSubscription().catch(handleSubscriptionError)
+                }
+              >
+                {editingSubscription
+                  ? 'Save Changes'
+                  : 'Add Subscription'}
+              </button>
+            </form>
+          )}
+
+          <SubscriptionTable
+            filteredSubscriptions={filteredSubscriptions}
+            statusFilter={statusFilter}
+            setStatusFilter={setStatusFilter}
+            editSubscription={editSubscription}
+            deleteSubscription={(id) =>
+              deleteSubscription(id).catch(handleSubscriptionError)
+            }
+          />
+
+          <Footer
+            totalMonthlyCost={totalMonthlyCost}
+            activeSubscriptions={activeSubscriptions}
+            annualCost={annualCost}
+          />
+        </main>
+      )}
     </div>
   )
 }

@@ -1,18 +1,29 @@
-function Sidebar({ user, onLogout }) {
+function Sidebar({ user, onLogout, activePage, onNavigate }) {
   return (
     <aside className='sidebar'>
       <div className='sidebar-logo'>
         <div className='logo-icon'>G</div>
 
         <div>
-          <h2>GENOAH</h2>
+          <h2>GENOAH</h2> 
           <span>Full Stack Project</span>
         </div>
       </div>
 
       <nav className='sidebar-nav'>
-        <button className='nav-item active'>Subscriptions</button>
-        <button className='nav-item'>Dashboard</button>
+        <button
+          className={`nav-item ${activePage === 'subscriptions' ? 'active' : ''}`}
+          onClick={() => onNavigate('subscriptions')}
+        >
+          Subscriptions
+        </button>
+
+        <button
+          className={`nav-item ${activePage === 'dashboard' ? 'active' : ''}`}
+          onClick={() => onNavigate('dashboard')}
+        >
+          Dashboard
+        </button>
       </nav>
       <div className='sidebar-profile'>
         <h3>{user.name}</h3>

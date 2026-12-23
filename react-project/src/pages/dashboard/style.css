@@ -1,0 +1,29 @@
+.dashboard-page {
+  min-width: 0;
+  align-items: stretch;
+}
+
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.dashboard-card {
+  background: #1b1f2a;
+  border: 1px solid #252b38;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.dashboard-card span {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.dashboard-card h2 {
+  color: #78aaff;
+  margin-top: 12px;
+  font-size: 28px;
+}
