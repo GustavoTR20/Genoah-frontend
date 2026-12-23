@@ -1,5 +1,6 @@
 import Trash from '../assets/trash.png'
-import { getPlannedCost } from '../utils/subscriptionCosts'
+import { getMonthlyCost, getPlannedCost } from '../utils/subscriptionCosts'
+import { formatDate } from '../utils/subscriptionDates'
 
 function formatDuration(months) {
   if (!months) return 'No fixed duration'
@@ -7,17 +8,6 @@ function formatDuration(months) {
   if (months === 1) return '1 month'
 
   return `${months} months`
-}
-
-function formatDate(date) {
-  if (!date) return 'Not set'
-
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC'
-  })
 }
 
 function SubscriptionTable({
@@ -89,7 +79,7 @@ function SubscriptionTable({
 
                 <div>
                   <h3>{subscription.serviceName}</h3>
-                  
+
                   <p className='billing-detail'>
                     Next payment: {formatDate(subscription.nextBillingDate)}
                   </p>
@@ -112,9 +102,7 @@ function SubscriptionTable({
 
               <div className='table-price'>
                 <strong>
-                  €{Number(
-                    subscription.price ?? subscription.monthlyPrice
-                  ).toFixed(2)}
+                  €{getMonthlyCost(subscription).toFixed(2)}
                 </strong>
 
                 <span className='billing-detail'>

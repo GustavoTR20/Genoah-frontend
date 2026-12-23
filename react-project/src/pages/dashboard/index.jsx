@@ -1,5 +1,6 @@
 import './style.css'
 import { getPlannedCost } from '../../utils/subscriptionCosts'
+import UpcomingPayments from '../../components/upcomingPayments'
 
 function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
   const activeSubscriptions = subscriptions.filter(
@@ -20,6 +21,7 @@ function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
       <h1>Dashboard</h1>
 
       <div className='dashboard-summary'>
+
         <div className='dashboard-card'>
           <span>Monthly Spend</span>
           <h2>€{totalMonthlyCost.toFixed(2)}</h2>
@@ -54,7 +56,11 @@ function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
             {' '}active services planned
           </p>
         </div>
+
       </div>
+
+      <UpcomingPayments subscriptions={subscriptions} />
+
     </main>
   )
 }

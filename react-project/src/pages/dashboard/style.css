@@ -33,3 +33,69 @@
   color: #9ca3af;
   font-size: 12px;
 }
+
+.upcoming-payments {
+  width: 100%;
+  margin-top: 24px;
+  padding: 24px;
+  background: #1b1f2a;
+  border: 1px solid #252b38;
+  border-radius: 16px;
+}
+
+.upcoming-payments h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.payments-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #303644;
+}
+
+.payment-item:last-child {
+  border-bottom: none;
+}
+
+.payment-service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.payment-item h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.payment-item p {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.payment-price {
+  text-align: right;
+}
+
+.empty-payments {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.payment-notice {
+  color: #fbbf24;
+  font-size: 13px;
+  margin-top: 16px;
+}
