@@ -15,13 +15,21 @@ function App() {
     setUser(data.user)
   }
 
+  function handleLogout() {
+    delete api.defaults.headers.common.Authorization
+
+    setUser(null)
+    setShowRegister(false)
+    setRegistered(false)
+  }
+
   function handleRegistered() {
     setRegistered(true)
     setShowRegister(false)
   }
 
   if (user) {
-    return <Home />
+    return <Home user={user} onLogout={handleLogout} />
   }
 
   if (showRegister) {

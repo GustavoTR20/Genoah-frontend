@@ -433,3 +433,43 @@ form button {
     width: 100%;
   }
 }
+
+.sidebar-profile {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #303644;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sidebar-profile h3 {
+  color: #f4f7fb;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.sidebar-profile p {
+  color: #9ca3af;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sidebar .signout-button {
+  background: transparent;
+  color: #9ca3af;
+  border: 1px solid #303644;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar .signout-button:hover {
+  background: #2b3040;
+  color: #f4f7fb;
+}
+

@@ -1,4 +1,4 @@
-function Sidebar() {
+function Sidebar({ user, onLogout }) {
   return (
     <aside className='sidebar'>
       <div className='sidebar-logo'>
@@ -14,6 +14,16 @@ function Sidebar() {
         <button className='nav-item active'>Subscriptions</button>
         <button className='nav-item'>Dashboard</button>
       </nav>
+      <div className='sidebar-profile'>
+        <h3>{user.name}</h3>
+        <p>{user.email}</p>
+        <button
+          className='signout-button'
+          onClick={onLogout}
+        >
+          Sign out
+        </button>
+      </div>
     </aside>
   )
 }

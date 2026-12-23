@@ -6,7 +6,7 @@ import Topbar from '../../components/topbar'
 import SubscriptionTable from '../../components/subscriptionTable'
 import Footer from '../../components/footer'
 
-function Home() {
+function Home({ user, onLogout }) {
   const [subscriptions, setSubscriptions] = useState([])
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('All')
@@ -105,7 +105,7 @@ function Home() {
 
   return (
     <div className='app-layout'>
-      <Sidebar />
+      <Sidebar user={user} onLogout={onLogout} />
 
       <main className='container'>
         <Topbar showForm={showForm} setShowForm={setShowForm} />
