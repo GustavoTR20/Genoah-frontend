@@ -1,40 +1,37 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "poppins", sans-serif;
-}
-
-body {
-  background: #0f121a;
-  color: #f4f7fb;
-}
-
 .app-layout {
   min-height: 100vh;
   display: flex;
-  background: #0f121a;
+  background: var(--app-bg);
 }
 
 .sidebar {
   width: 245px;
-  background: #1b1f2a;
+  flex: 0 0 245px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar-bg);
   padding: 28px 24px;
-  border-right: 1px solid #252b38;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
 }
 
 .sidebar-logo {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 45px;
+  margin-bottom: 40px;
+  flex-shrink: 0;
 }
 
 .logo-icon {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   border-radius: 10px;
-  background: #6fa8ff;
+  background: var(--accent);
   color: #07111f;
   display: flex;
   align-items: center;
@@ -49,14 +46,16 @@ body {
 
 .sidebar-logo span {
   font-size: 11px;
-  color: #7f8798;
+  color: var(--muted);
   text-transform: uppercase;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-shrink: 0;
 }
 
 .nav-item {
@@ -66,18 +65,67 @@ body {
   padding: 14px 16px;
   border-radius: 10px;
   text-align: left;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.nav-item.active, .nav-item:hover {
+.nav-item:hover {
+  background: #252b38;
+  color: var(--text);
+}
+
+.nav-item.active {
   background: #2a3142;
   color: #ffffff;
-  box-shadow: inset 3px 0 0 #78aaff;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.sidebar-profile {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #303644;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.sidebar-profile h3 {
+  color: var(--text);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.sidebar-profile p {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sidebar .signout-button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #303644;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar .signout-button:hover {
+  background: #2b3040;
+  color: var(--text);
 }
 
 .container {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   padding: 28px 34px;
   position: relative;
 }
@@ -104,8 +152,9 @@ body {
 }
 
 .search-input {
-  float: right;
+  align-self: flex-end;
   width: 315px;
+  max-width: 100%;
   height: 44px;
   margin-bottom: 24px;
   background: #090c13;
@@ -120,19 +169,23 @@ body {
   color: #6f7788;
 }
 
-form {
-  clear: both;
+.search-input:focus {
+  border-color: var(--accent);
+}
+
+.subscription-form {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   background: #171b25;
-  border: 1px solid #252b38;
+  border: 1px solid var(--border);
   padding: 20px;
   border-radius: 16px;
   margin-bottom: 24px;
 }
 
-form input, form select {
+.subscription-form input,
+.subscription-form select {
   background: #0c1018;
   border: 1px solid #2a3140;
   border-radius: 10px;
@@ -141,20 +194,74 @@ form input, form select {
   outline: none;
 }
 
-form button {
-  background: #78aaff;
+.subscription-form input:focus,
+.subscription-form select:focus {
+  border-color: var(--accent);
+}
+
+.subscription-form button {
+  background: var(--accent);
   border: 0;
   border-radius: 10px;
   color: #08101d;
+  padding: 12px 16px;
   font-weight: 800;
   cursor: pointer;
+}
+
+.subscription-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.subscription-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.subscription-field input,
+.subscription-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.subscription-field input[type='date'] {
+  color-scheme: dark;
+}
+
+.planned-cost {
+  grid-column: 1 / -1;
+  background: #111827;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.planned-cost span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.planned-cost h3 {
+  color: var(--accent);
+  margin-top: 8px;
+  font-size: 24px;
+}
+
+.subscription-form-error {
+  grid-column: 1 / -1;
+  color: #f87171;
+  font-size: 13px;
 }
 
 .filters {
   display: flex;
   gap: 8px;
   margin-bottom: 24px;
-  clear: both;
 }
 
 .filters button {
@@ -167,7 +274,8 @@ form button {
   cursor: pointer;
 }
 
-.filters button:hover, .active-filter {
+.filters button:hover,
+.active-filter {
   background: #9bbfff !important;
   color: #07111f !important;
 }
@@ -184,9 +292,15 @@ form button {
   display: none;
 }
 
-.table-header, .subscription-row {
+.table-header,
+.subscription-row {
   display: grid;
-  grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr;
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1.2fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
   align-items: center;
 }
 
@@ -212,11 +326,13 @@ form button {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
 }
 
 .subscription-icon {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: 10px;
   background: #112844;
   color: #60a5fa;
@@ -229,6 +345,7 @@ form button {
 .table-service h3 {
   font-size: 16px;
   margin-bottom: 4px;
+  overflow-wrap: anywhere;
 }
 
 .table-service p {
@@ -236,7 +353,8 @@ form button {
   font-size: 12px;
 }
 
-.category-badge, .status-badge {
+.category-badge,
+.status-badge {
   display: inline-block;
   padding: 7px 14px;
   border-radius: 999px;
@@ -265,8 +383,22 @@ form button {
 }
 
 .table-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
   font-weight: 900;
   color: #f7faff;
+}
+
+.billing-detail,
+.table-service .billing-detail {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .table-actions {
@@ -296,10 +428,10 @@ form button {
 }
 
 .analytics-footer {
-  position: fixed;
-  left: 280px;
-  bottom: 30px;
+  margin-top: auto;
+  padding-top: 32px;
   display: flex;
+  flex-wrap: wrap;
   gap: 60px;
 }
 
@@ -320,7 +452,12 @@ form button {
     padding: 32px 24px;
   }
 
-  .topbar, .search-input, form, .filters, .subscriptions-section, .analytics-footer {
+  .topbar,
+  .search-input,
+  .subscription-form,
+  .filters,
+  .subscriptions-section,
+  .analytics-footer {
     max-width: 100%;
   }
 }
@@ -328,17 +465,39 @@ form button {
 @media (max-width: 900px) {
   .app-layout {
     flex-direction: column;
-    overflow-x: hidden;
   }
 
   .sidebar {
+    position: static;
     width: 100%;
+    height: auto;
+    flex: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo {
+    margin-bottom: 24px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+
+  .sidebar-nav .nav-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .sidebar-profile {
+    margin-top: 24px;
   }
 
   .container {
     width: 100%;
     padding: 24px 16px;
-    overflow-x: hidden;
   }
 
   .topbar {
@@ -347,12 +506,16 @@ form button {
     gap: 16px;
   }
 
-  .search-input, form, .filters, .subscriptions-section, .analytics-footer {
+  .search-input,
+  .subscription-form,
+  .filters,
+  .subscriptions-section,
+  .analytics-footer {
     width: 100%;
     max-width: 100%;
   }
 
-  form {
+  .subscription-form {
     grid-template-columns: 1fr;
   }
 
@@ -369,7 +532,11 @@ form button {
     gap: 14px;
   }
 
-  .table-service, .table-category, .table-status, .table-price, .table-actions {
+  .table-service,
+  .table-category,
+  .table-status,
+  .table-price,
+  .table-actions {
     width: 100%;
   }
 
@@ -378,8 +545,8 @@ form button {
   }
 
   .analytics-footer {
-    position: static;
     margin-top: 30px;
+    padding-top: 0;
     flex-direction: column;
     gap: 20px;
   }
@@ -411,8 +578,8 @@ form button {
   }
 
   .filters button {
-    flex: 1;
-    min-width: 120px;
+    flex: 1 1 120px;
+    min-width: 0;
   }
 
   .subscriptions-section {
@@ -432,109 +599,4 @@ form button {
   .analytics-item {
     width: 100%;
   }
-}
-
-.sidebar-profile {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid #303644;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.sidebar-profile h3 {
-  color: #f4f7fb;
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-
-.sidebar-profile p {
-  color: #9ca3af;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.sidebar .signout-button {
-  background: transparent;
-  color: #9ca3af;
-  border: 1px solid #303644;
-  border-radius: 8px;
-  padding: 10px;
-  margin-top: 10px;
-  font-size: 13px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.sidebar .signout-button:hover {
-  background: #2b3040;
-  color: #f4f7fb;
-}
-
-.subscription-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-  color: #9ca3af;
-  font-size: 13px;
-}
-
-.subscription-field input,
-.subscription-field select {
-  width: 100%;
-  min-width: 0;
-}
-
-.subscription-field input[type='date'] {
-  color-scheme: dark;
-}
-
-.planned-cost {
-  grid-column: 1 / -1;
-  background: #111827;
-  border: 1px solid #252b38;
-  border-radius: 12px;
-  padding: 18px;
-}
-
-.planned-cost span {
-  color: #9ca3af;
-  font-size: 13px;
-}
-
-.planned-cost h3 {
-  color: #78aaff;
-  margin-top: 8px;
-  font-size: 24px;
-}
-
-.subscription-form-error {
-  grid-column: 1 / -1;
-  color: #f87171;
-  font-size: 13px;
-}
-
-.subscription-form button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.table-price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  min-width: 0;
-}
-
-.billing-detail,
-.table-service .billing-detail {
-  font-size: 12px;
-  font-weight: 400;
-  color: #9ca3af;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
 }

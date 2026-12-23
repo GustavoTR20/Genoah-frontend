@@ -21,7 +21,7 @@ function Home({ user, onLogout }) {
   const [statusFilter, setStatusFilter] = useState('All')
   const [editingSubscription, setEditingSubscription] = useState(null)
   const [showForm, setShowForm] = useState(false)
-  const [activePage, setActivePage] = useState('subscriptions')
+  const [activePage, setActivePage] = useState('dashboard')
 
   async function getSubscriptions() {
     const subscriptionsFromApi = await api.get('/subscriptions')

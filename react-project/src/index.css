@@ -1,3 +1,12 @@
+:root {
+  --app-bg: #0f121a;
+  --sidebar-bg: #1b1f2a;
+  --border: #252b38;
+  --text: #f4f7fb;
+  --muted: #9ca3af;
+  --accent: #78aaff;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,6 +16,11 @@
 
 body {
   min-height: 100vh;
-  width: 100vw;
-  background: linear-gradient(180deg, #363467 0%, rgba(30, 29, 79, 0.8) 100%);
+  width: 100%;
+  background: var(--app-bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
 }
