@@ -1,11 +1,13 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import './style.css'
 import api from '../../services/api'
 import Sidebar from '../../components/sidebar'
 import Topbar from '../../components/topbar'
 import SubscriptionTable from '../../components/subscriptionTable'
+import SubscriptionForm from '../../components/subscriptionForm'
 import Footer from '../../components/footer'
 import Dashboard from '../dashboard'
+import { getMonthlyCost } from '../../utils/subscriptionCosts'
 
 function handleSubscriptionError(error) {
   if (error.response?.status !== 401) {
@@ -20,12 +22,6 @@ function Home({ user, onLogout }) {
   const [editingSubscription, setEditingSubscription] = useState(null)
   const [showForm, setShowForm] = useState(false)
   const [activePage, setActivePage] = useState('subscriptions')
-
-  const inputServiceName = useRef()
-  const inputMonthlyPrice = useRef()
-  const inputAccountEmail = useRef()
-  const inputCategory = useRef()
-  const inputStatus = useRef()
 
   async function getSubscriptions() {
     const subscriptionsFromApi = await api.get('/subscriptions')
@@ -43,15 +39,7 @@ function Home({ user, onLogout }) {
     setShowForm(value)
   }
 
-  async function createSubscription() {
-    const subscriptionData = {
-      serviceName: inputServiceName.current.value,
-      monthlyPrice: inputMonthlyPrice.current.value,
-      accountEmail: inputAccountEmail.current.value,
-      category: inputCategory.current.value,
-      status: inputStatus.current.value
-    }
-
+  async function createSubscription(subscriptionData) {
     if (editingSubscription) {
       await api.put(
         `/subscriptions/${editingSubscription.id}`,
@@ -64,7 +52,7 @@ function Home({ user, onLogout }) {
     setEditingSubscription(null)
     setShowForm(false)
 
-    await getSubscriptions()
+    await getSubscriptions().catch(handleSubscriptionError)
   }
 
   async function deleteSubscription(id) {
@@ -88,8 +76,7 @@ function Home({ user, onLogout }) {
   )
 
   const totalMonthlyCost = activeSubscriptionsList.reduce(
-    (acc, subscription) =>
-      acc + Number(subscription.monthlyPrice),
+    (acc, subscription) => acc + getMonthlyCost(subscription),
     0
   )
 
@@ -151,65 +138,11 @@ function Home({ user, onLogout }) {
           />
 
           {showForm && (
-            <form key={editingSubscription?.id || 'new'}>
-              <input
-                placeholder='Service Name'
-                name='serviceName'
-                type='text'
-                ref={inputServiceName}
-                defaultValue={editingSubscription?.serviceName || ''}
-              />
-
-              <input
-                placeholder='Monthly Price'
-                name='monthlyPrice'
-                type='number'
-                ref={inputMonthlyPrice}
-                defaultValue={editingSubscription?.monthlyPrice ?? ''}
-              />
-
-              <input
-                placeholder='Account Email'
-                name='accountEmail'
-                type='email'
-                ref={inputAccountEmail}
-                defaultValue={editingSubscription?.accountEmail || ''}
-              />
-
-              <select
-                ref={inputCategory}
-                defaultValue={editingSubscription?.category || ''}
-              >
-                <option value='' disabled>Select Category</option>
-                <option value='Streaming'>Streaming</option>
-                <option value='Music'>Music</option>
-                <option value='Cloud'>Cloud</option>
-                <option value='Fitness'>Fitness</option>
-                <option value='Software'>Software</option>
-                <option value='Education'>Education</option>
-              </select>
-
-              <select
-                ref={inputStatus}
-                defaultValue={editingSubscription?.status || ''}
-              >
-                <option value='' disabled>Select Status</option>
-                <option value='Active'>Active</option>
-                <option value='Paused'>Paused</option>
-                <option value='Cancelled'>Cancelled</option>
-              </select>
-
-              <button
-                type='button'
-                onClick={() =>
-                  createSubscription().catch(handleSubscriptionError)
-                }
-              >
-                {editingSubscription
-                  ? 'Save Changes'
-                  : 'Add Subscription'}
-              </button>
-            </form>
+            <SubscriptionForm
+              key={editingSubscription?.id || 'new'}
+              subscription={editingSubscription}
+              onSave={createSubscription}
+            />
           )}
 
           <SubscriptionTable

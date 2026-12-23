@@ -473,3 +473,68 @@ form button {
   color: #f4f7fb;
 }
 
+.subscription-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.subscription-field input,
+.subscription-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.subscription-field input[type='date'] {
+  color-scheme: dark;
+}
+
+.planned-cost {
+  grid-column: 1 / -1;
+  background: #111827;
+  border: 1px solid #252b38;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.planned-cost span {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.planned-cost h3 {
+  color: #78aaff;
+  margin-top: 8px;
+  font-size: 24px;
+}
+
+.subscription-form-error {
+  grid-column: 1 / -1;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.subscription-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.table-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.billing-detail,
+.table-service .billing-detail {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9ca3af;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

@@ -1,9 +1,19 @@
 import './style.css'
+import { getPlannedCost } from '../../utils/subscriptionCosts'
 
 function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
-  const activeServices = subscriptions.filter(
+  const activeSubscriptions = subscriptions.filter(
     (subscription) => subscription.status === 'Active'
-  ).length
+  )
+
+  const plannedCosts = activeSubscriptions
+    .map(getPlannedCost)
+    .filter((cost) => cost !== null)
+
+  const totalPlannedCost = plannedCosts.reduce(
+    (acc, cost) => acc + cost,
+    0
+  )
 
   return (
     <main className='container dashboard-page'>
@@ -27,7 +37,22 @@ function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
 
         <div className='dashboard-card'>
           <span>Active Services</span>
-          <h2>{activeServices}</h2>
+          <h2>{activeSubscriptions.length}</h2>
+        </div>
+
+        <div className='dashboard-card'>
+          <span>Planned Cost</span>
+
+          <h2>
+            {plannedCosts.length > 0 || activeSubscriptions.length === 0
+              ? `€${totalPlannedCost.toFixed(2)}`
+              : 'Not set'}
+          </h2>
+
+          <p>
+            {plannedCosts.length} of {activeSubscriptions.length}
+            {' '}active services planned
+          </p>
         </div>
       </div>
     </main>

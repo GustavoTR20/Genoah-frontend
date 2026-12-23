@@ -27,3 +27,9 @@
   margin-top: 12px;
   font-size: 28px;
 }
+
+.dashboard-card p {
+  margin-top: 8px;
+  color: #9ca3af;
+  font-size: 12px;
+}
