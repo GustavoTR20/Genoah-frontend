@@ -3,6 +3,11 @@ import { useState } from 'react'
 function Sidebar({ user, onLogout, activePage, onNavigate }) {
   const [showProfile, setShowProfile] = useState(false)
 
+  function handleNavigation(page) {
+    setShowProfile(false)
+    onNavigate(page)
+  }
+
   return (
     <aside className='sidebar'>
 
@@ -33,18 +38,35 @@ function Sidebar({ user, onLogout, activePage, onNavigate }) {
       <nav className='sidebar-nav'>
 
         <button
+          type='button'
           className={`nav-item ${activePage === 'dashboard' ? 'active' : ''}`}
           aria-current={activePage === 'dashboard' ? 'page' : undefined}
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => handleNavigation('dashboard')}
         >
+          <span
+            className='mobile-nav-icon dashboard-nav-icon'
+            aria-hidden='true'
+          >
+            <span />
+            <span />
+            <span />
+            <span />
+          </span>
+
           Dashboard
         </button>
 
         <button
+          type='button'
           className={`nav-item ${activePage === 'subscriptions' ? 'active' : ''}`}
           aria-current={activePage === 'subscriptions' ? 'page' : undefined}
-          onClick={() => onNavigate('subscriptions')}
+          onClick={() => handleNavigation('subscriptions')}
         >
+          <span
+            className='mobile-nav-icon subscriptions-nav-icon'
+            aria-hidden='true'
+          />
+
           Subscriptions
         </button>
 
@@ -58,6 +80,7 @@ function Sidebar({ user, onLogout, activePage, onNavigate }) {
         <p>{user.email}</p>
 
         <button
+          type='button'
           className='signout-button'
           onClick={onLogout}
         >

@@ -114,23 +114,29 @@ function SubscriptionTable({
               </div>
 
               <div className='table-price'>
-                <strong>
-                  €{getMonthlyCost(subscription).toFixed(2)}
-                </strong>
 
-                <span className='billing-detail'>
-                  {subscription.billingCycle ?? 'Monthly'}
-                </span>
+                <div className='table-price-main'>
+                  <strong>
+                    €{getMonthlyCost(subscription).toFixed(2)}
+                  </strong>
 
-                <span className='billing-detail'>
-                  {formatDuration(subscription.durationMonths)}
-                </span>
+                  <span className='billing-detail'>
+                    {subscription.billingCycle ?? 'Monthly'}
+                  </span>
+                </div>
 
-                <span className='billing-detail'>
-                  Planned: {plannedCost !== null
-                    ? `€${plannedCost.toFixed(2)}`
-                    : 'Not set'}
-                </span>
+                <div className='table-price-plan'>
+                  <span className='billing-detail'>
+                    {formatDuration(subscription.durationMonths)}
+                  </span>
+
+                  <span className='billing-detail'>
+                    Planned: {plannedCost !== null
+                      ? `€${plannedCost.toFixed(2)}`
+                      : 'Not set'}
+                  </span>
+                </div>
+
               </div>
 
               <div className='table-actions'>

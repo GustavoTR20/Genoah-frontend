@@ -127,10 +127,7 @@
 .payment-item {
   display: grid;
   grid-template-columns:
-    minmax(0, 2fr)
-    minmax(0, 1.3fr)
-    minmax(0, 1fr)
-    minmax(0, 1fr);
+    minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 16px;
 }
@@ -247,22 +244,62 @@
 }
 
 @media (max-width: 480px) {
+  .dashboard-page {
+    gap: 16px;
+  }
+
   .dashboard-summary {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .dashboard-card {
-    min-height: 110px;
-    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 112px;
+    padding: 14px;
+  }
+
+  .dashboard-card span {
+    font-size: 12px;
+  }
+
+  .dashboard-card h2 {
+    margin-top: 8px;
+    font-size: clamp(19px, 5vw, 24px);
+  }
+
+  .dashboard-card p {
+    margin-top: 6px;
+    font-size: 11px;
   }
 
   .dashboard-add-button {
     width: 100%;
   }
 
+  .spending-chart,
+  .upcoming-payments {
+    padding: 16px;
+  }
+
+  .chart-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
   .chart-header h2,
   .upcoming-payments h2 {
     font-size: 18px;
+  }
+
+  .chart-description {
+    font-size: 12px;
+  }
+
+  .payment-item {
+    gap: 8px;
+    padding: 14px 0;
   }
 }

@@ -355,11 +355,7 @@
 .subscription-row {
   display: grid;
   grid-template-columns:
-    minmax(0, 2fr)
-    minmax(0, 1.2fr)
-    minmax(0, 1fr)
-    minmax(0, 1.2fr)
-    minmax(0, 1fr);
+    minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
   gap: 12px;
 }
@@ -525,6 +521,15 @@
   font-size: 24px;
 }
 
+.mobile-nav-icon {
+  display: none;
+}
+
+.table-price-main,
+.table-price-plan {
+  display: contents;
+}
+
 @media (max-width: 1200px) {
   .container {
     padding: 32px 24px;
@@ -550,53 +555,117 @@
     width: 100%;
     height: auto;
     flex: none;
+    padding: 18px 16px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
+    overflow: visible;
   }
 
   .sidebar-logo {
-    margin-bottom: 24px;
-  }
-
-  .sidebar-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
     margin-bottom: 0;
   }
 
+  .sidebar-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--border);
+  }
+
   .sidebar-nav .nav-item {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    font-size: 12px;
     text-align: center;
   }
 
+  .sidebar-nav .nav-item.active {
+    background: #2a3142;
+    color: var(--accent);
+    box-shadow: none;
+  }
+
+  .mobile-nav-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  .dashboard-nav-icon {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+
+  .dashboard-nav-icon span {
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+  }
+
+  .subscriptions-nav-icon {
+    position: relative;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+  }
+
+  .subscriptions-nav-icon::before,
+  .subscriptions-nav-icon::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .subscriptions-nav-icon::before {
+    top: 5px;
+  }
+
+  .subscriptions-nav-icon::after {
+    top: 11px;
+  }
+
   .sidebar-profile {
-  display: none;
-  margin-top: 16px;
-}
+    display: none;
+    margin-top: 16px;
+  }
 
-.sidebar-profile.profile-open {
-  display: flex;
-}
+  .sidebar-profile.profile-open {
+    display: flex;
+  }
 
-.profile-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  background: #2a3142;
-  color: var(--accent);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
+  .profile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #2a3142;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
 
   .container {
     width: 100%;
-    padding: 24px 16px;
+    padding: 24px 16px calc(100px + env(safe-area-inset-bottom));
   }
 
   .topbar {
@@ -605,14 +674,183 @@
     gap: 16px;
   }
 
-  .search-input,
-  .subscription-form,
-  .filters,
-  .subscriptions-section,
-  .analytics-footer {
-    width: 100%;
-    max-width: 100%;
-  }
+.subscription-toolbar {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-input,
+.subscription-form,
+.filters,
+.subscriptions-section,
+.analytics-footer {
+  width: 100%;
+  max-width: 100%;
+}
+
+.subscription-form {
+  grid-template-columns: 1fr;
+  padding: 16px;
+  gap: 14px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.filters button {
+  min-width: 0;
+  padding: 10px 4px;
+  font-size: 12px;
+}
+
+.subscriptions-section {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.subscriptions-header {
+  padding: 0 0 14px;
+  border: 0;
+}
+
+.subscriptions-header h2 {
+  font-size: 18px;
+}
+
+.subscriptions-header span {
+  font-size: 12px;
+}
+
+.table-header {
+  display: none;
+}
+
+.subscription-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas:
+    "service price"
+    "category status"
+    "plan actions";
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #171b25;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.table-service {
+  grid-area: service;
+  gap: 10px;
+}
+
+.table-service > div:last-child {
+  min-width: 0;
+}
+
+.subscription-row .subscription-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.table-service h3 {
+  font-size: 14px;
+}
+
+.table-service .billing-detail {
+  font-size: 11px;
+}
+
+.table-category {
+  grid-area: category;
+}
+
+.table-status {
+  grid-area: status;
+  text-align: right;
+}
+
+.category-badge,
+.status-badge {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.table-price {
+  display: contents;
+}
+
+.table-price-main {
+  grid-area: price;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 0;
+  text-align: right;
+}
+
+.table-price-main strong {
+  font-size: 18px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.table-price-plan {
+  grid-area: plan;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-width: 0;
+}
+
+.table-actions {
+  grid-area: actions;
+  justify-content: flex-end;
+}
+
+.table-actions button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.empty-subscriptions {
+  background: #171b25;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.analytics-footer {
+  margin-top: 20px;
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.analytics-item {
+  min-width: 0;
+}
+
+.analytics-item span {
+  font-size: 10px;
+}
+
+.analytics-item h3 {
+  font-size: clamp(16px, 4vw, 24px);
+  overflow-wrap: anywhere;
+}
 
   .subscription-form {
     grid-template-columns: 1fr;
@@ -649,7 +887,7 @@
 
 @media (max-width: 480px) {
   .container {
-    padding: 20px 12px;
+    padding: 20px 12px calc(100px + env(safe-area-inset-bottom));
   }
 
   .sidebar {
@@ -670,21 +908,6 @@
 
   .topbar-button {
     width: 100%;
-  }
-
-  .filters button {
-    flex: 1 1 120px;
-    min-width: 0;
-  }
-
-  .subscriptions-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .subscription-row {
-    padding: 18px 16px;
   }
 
   .subscription-form button {
