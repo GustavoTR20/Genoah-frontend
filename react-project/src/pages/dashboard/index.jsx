@@ -1,6 +1,7 @@
 import './style.css'
 import { getPlannedCost } from '../../utils/subscriptionCosts'
 import UpcomingPayments from '../../components/upcomingPayments'
+import SpendingChart from '../../components/spendingChart'
 
 function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
   const activeSubscriptions = subscriptions.filter(
@@ -58,6 +59,8 @@ function Dashboard({ subscriptions, totalMonthlyCost, annualCost }) {
         </div>
 
       </div>
+
+      <SpendingChart subscriptions={subscriptions} />
 
       <UpcomingPayments subscriptions={subscriptions} />
 

@@ -99,3 +99,42 @@
   font-size: 13px;
   margin-top: 16px;
 }
+
+.spending-chart {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+  padding: 24px;
+  background: #1b1f2a;
+  border: 1px solid #252b38;
+  border-radius: 16px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chart-header h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.chart-description {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.chart-filter {
+  background: #252b38;
+  color: #f4f7fb;
+  border: 1px solid #303644;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
