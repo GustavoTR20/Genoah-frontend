@@ -56,6 +56,11 @@ function Home({ user, onLogout }) {
   }
 
   async function deleteSubscription(id) {
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this subscription?'
+    )
+
+    if (!confirmed) return
     await api.delete(`/subscriptions/${id}`)
 
     await getSubscriptions()

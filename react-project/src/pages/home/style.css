@@ -18,6 +18,17 @@
   overflow-y: auto;
 }
 
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.profile-toggle {
+  display: none;
+}
+
 .sidebar-logo {
   display: flex;
   align-items: center;
@@ -559,8 +570,29 @@
   }
 
   .sidebar-profile {
-    margin-top: 24px;
-  }
+  display: none;
+  margin-top: 16px;
+}
+
+.sidebar-profile.profile-open {
+  display: flex;
+}
+
+.profile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: #2a3142;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
 
   .container {
     width: 100%;

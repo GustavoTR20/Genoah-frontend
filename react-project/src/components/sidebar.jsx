@@ -1,43 +1,63 @@
+import { useState } from 'react'
+
 function Sidebar({ user, onLogout, activePage, onNavigate }) {
+  const [showProfile, setShowProfile] = useState(false)
+
   return (
     <aside className='sidebar'>
 
-      <div className='sidebar-logo'>
-        <div className='logo-icon'>G</div>
+      <div className='sidebar-header'>
 
-        <div>
-          <h2>GENOAH</h2>
-          <span>Full Stack Project</span>
+        <div className='sidebar-logo'>
+          <div className='logo-icon'>G</div>
+
+          <div>
+            <h2>GENOAH</h2>
+            <span>Full Stack Project</span>
+          </div>
         </div>
-      </div>
-
-      <nav className='sidebar-nav' aria-label='Main navigation'>
 
         <button
           type='button'
+          className='profile-toggle'
+          aria-label='Account menu'
+          aria-expanded={showProfile}
+          aria-controls='sidebar-profile'
+          onClick={() => setShowProfile(!showProfile)}
+        >
+          {user.name.charAt(0).toUpperCase()}
+        </button>
+
+      </div>
+
+      <nav className='sidebar-nav'>
+
+        <button
           className={`nav-item ${activePage === 'dashboard' ? 'active' : ''}`}
-          onClick={() => onNavigate('dashboard')}
           aria-current={activePage === 'dashboard' ? 'page' : undefined}
+          onClick={() => onNavigate('dashboard')}
         >
           Dashboard
         </button>
 
         <button
-          type='button'
           className={`nav-item ${activePage === 'subscriptions' ? 'active' : ''}`}
-          onClick={() => onNavigate('subscriptions')}
           aria-current={activePage === 'subscriptions' ? 'page' : undefined}
+          onClick={() => onNavigate('subscriptions')}
         >
           Subscriptions
         </button>
+
       </nav>
 
-      <div className='sidebar-profile'>
+      <div
+        id='sidebar-profile'
+        className={`sidebar-profile ${showProfile ? 'profile-open' : ''}`}
+      >
         <h3>{user.name}</h3>
         <p>{user.email}</p>
 
         <button
-          type='button'
           className='signout-button'
           onClick={onLogout}
         >
