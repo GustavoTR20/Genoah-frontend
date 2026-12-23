@@ -23,6 +23,7 @@ function UpcomingPayments({ subscriptions }) {
 
   return (
     <section className='upcoming-payments'>
+
       <h2>Upcoming Payments</h2>
 
       {upcomingPayments.length === 0 ? (
@@ -31,6 +32,14 @@ function UpcomingPayments({ subscriptions }) {
         </p>
       ) : (
         <div className='payments-list'>
+
+          <div className='payments-table-header'>
+            <span>Service</span>
+            <span>Next Payment</span>
+            <span>Billing Cycle</span>
+            <span>Monthly Price</span>
+          </div>
+
           {upcomingPayments.map((subscription) => (
             <div className='payment-item' key={subscription.id}>
 
@@ -39,24 +48,30 @@ function UpcomingPayments({ subscriptions }) {
                   {subscription.serviceName.charAt(0)}
                 </div>
 
-                <div>
-                  <h3>{subscription.serviceName}</h3>
+                <h3>{subscription.serviceName}</h3>
+              </div>
 
-                  <p>
-                    {subscription.nextBillingDate === today
-                      ? 'Today'
-                      : formatDate(subscription.nextBillingDate)}
-                  </p>
-                </div>
+              <div className='payment-date'>
+                {subscription.nextBillingDate === today
+                  ? 'Today'
+                  : formatDate(subscription.nextBillingDate)}
+              </div>
+
+              <div className='payment-cycle'>
+                {subscription.billingCycle ?? 'Monthly'}
               </div>
 
               <div className='payment-price'>
-                <h3>€{getMonthlyCost(subscription).toFixed(2)}</h3>
-                <p>{subscription.billingCycle ?? 'Monthly'}</p>
+                <span className='payment-mobile-label'>
+                  Monthly Price
+                </span>
+
+                €{getMonthlyCost(subscription).toFixed(2)}
               </div>
 
             </div>
           ))}
+
         </div>
       )}
 
@@ -66,6 +81,7 @@ function UpcomingPayments({ subscriptions }) {
           dates. Update them in Subscriptions.
         </p>
       )}
+
     </section>
   )
 }

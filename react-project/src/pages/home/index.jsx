@@ -107,8 +107,15 @@ function Home({ user, onLogout }) {
     setActivePage(page)
   }
 
+  function handleAddSubscription() {
+    setEditingSubscription(null)
+    setActivePage('subscriptions')
+    setShowForm(true)
+  }
+
   return (
     <div className='app-layout'>
+
       <Sidebar
         user={user}
         onLogout={onLogout}
@@ -121,9 +128,11 @@ function Home({ user, onLogout }) {
           subscriptions={subscriptions}
           totalMonthlyCost={totalMonthlyCost}
           annualCost={annualCost}
+          onAddSubscription={handleAddSubscription}
         />
       ) : (
         <main className='container'>
+
           <Topbar
             showForm={showForm}
             setShowForm={handleShowForm}
@@ -160,8 +169,10 @@ function Home({ user, onLogout }) {
             activeSubscriptions={activeSubscriptions}
             annualCost={annualCost}
           />
+
         </main>
       )}
+
     </div>
   )
 }
