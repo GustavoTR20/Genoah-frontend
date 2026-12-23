@@ -138,14 +138,6 @@ function Home({ user, onLogout }) {
             setShowForm={handleShowForm}
           />
 
-          <input
-            className='search-input'
-            placeholder='Search subscriptions...'
-            type='text'
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-
           {showForm && (
             <SubscriptionForm
               key={editingSubscription?.id || 'new'}
@@ -158,6 +150,8 @@ function Home({ user, onLogout }) {
             filteredSubscriptions={filteredSubscriptions}
             statusFilter={statusFilter}
             setStatusFilter={setStatusFilter}
+            search={search}
+            setSearch={setSearch}
             editSubscription={editSubscription}
             deleteSubscription={(id) =>
               deleteSubscription(id).catch(handleSubscriptionError)

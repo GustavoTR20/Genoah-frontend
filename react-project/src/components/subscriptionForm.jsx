@@ -54,7 +54,7 @@ function SubscriptionForm({ subscription, onSave }) {
       subscription?.billingCycle === 'Yearly' &&
       subscription.price != null &&
       Number(formData.monthlyPrice) ===
-        Number(getMonthlyCost(subscription).toFixed(2))
+      Number(getMonthlyCost(subscription).toFixed(2))
     ) {
       return subscription.price
     }
@@ -101,6 +101,10 @@ function SubscriptionForm({ subscription, onSave }) {
 
   return (
     <form className='subscription-form' onSubmit={handleSubmit}>
+
+      <h2 className='subscription-form-title'>
+        {subscription ? 'Edit Subscription' : 'Add Subscription'}
+      </h2>
 
       <label className='subscription-field'>
         Service Name

@@ -14,47 +14,50 @@ function SubscriptionTable({
   filteredSubscriptions,
   statusFilter,
   setStatusFilter,
+  search,
+  setSearch,
   editSubscription,
   deleteSubscription
 }) {
+  const filters = ['All', 'Active', 'Paused', 'Cancelled']
+
   return (
     <>
-      <div className='filters'>
-        <button
-          className={statusFilter === 'All' ? 'active-filter' : ''}
-          onClick={() => setStatusFilter('All')}
-        >
-          All
-        </button>
+      <div className='subscription-toolbar'>
 
-        <button
-          className={statusFilter === 'Active' ? 'active-filter' : ''}
-          onClick={() => setStatusFilter('Active')}
-        >
-          Active
-        </button>
+        <div className='filters'>
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type='button'
+              className={statusFilter === filter ? 'active-filter' : ''}
+              aria-pressed={statusFilter === filter}
+              onClick={() => setStatusFilter(filter)}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
 
-        <button
-          className={statusFilter === 'Paused' ? 'active-filter' : ''}
-          onClick={() => setStatusFilter('Paused')}
-        >
-          Paused
-        </button>
+        <input
+          className='search-input'
+          placeholder='Search subscriptions...'
+          aria-label='Search subscriptions'
+          type='search'
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
 
-        <button
-          className={statusFilter === 'Cancelled' ? 'active-filter' : ''}
-          onClick={() => setStatusFilter('Cancelled')}
-        >
-          Cancelled
-        </button>
       </div>
 
       <div className='subscriptions-section'>
+
         <div className='subscriptions-header'>
           <h2>Your Subscriptions</h2>
 
           <span>
-            {filteredSubscriptions.length} services
+            {filteredSubscriptions.length}{' '}
+            {filteredSubscriptions.length === 1 ? 'service' : 'services'}
           </span>
         </div>
 
@@ -62,9 +65,19 @@ function SubscriptionTable({
           <span>Service</span>
           <span>Category</span>
           <span>Status</span>
-          <span>Price</span>
+          <span>Monthly Price</span>
           <span>Actions</span>
         </div>
+
+        {filteredSubscriptions.length === 0 && (
+          <div className='empty-subscriptions'>
+            <h3>No subscriptions found</h3>
+
+            <p>
+              Add a subscription or try changing your filters.
+            </p>
+          </div>
+        )}
 
         {filteredSubscriptions.map((subscription) => {
           const plannedCost = getPlannedCost(subscription)
@@ -74,7 +87,7 @@ function SubscriptionTable({
 
               <div className='table-service'>
                 <div className='subscription-icon'>
-                  {subscription.serviceName.charAt(0)}
+                  {subscription.serviceName.charAt(0).toUpperCase()}
                 </div>
 
                 <div>
@@ -122,6 +135,7 @@ function SubscriptionTable({
 
               <div className='table-actions'>
                 <button
+                  type='button'
                   className='edit-button'
                   onClick={() => editSubscription(subscription)}
                 >
@@ -129,6 +143,7 @@ function SubscriptionTable({
                 </button>
 
                 <button
+                  type='button'
                   onClick={() => deleteSubscription(subscription.id)}
                   aria-label={`Delete ${subscription.serviceName}`}
                 >
