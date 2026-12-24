@@ -14,7 +14,10 @@ function Sidebar({ user, onLogout, activePage, onNavigate }) {
       <div className='sidebar-header'>
 
         <div className='sidebar-logo'>
-          <div className='logo-icon'>G</div>
+          <img
+            src='/favicon.svg'
+            className='logo-icon'
+            alt=''/>
 
           <div>
             <h2>GENOAH</h2>
