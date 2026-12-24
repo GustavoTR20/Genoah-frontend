@@ -35,7 +35,10 @@ function Register({ onRegistered, onShowLogin }) {
   return (
     <main className='auth-page'>
       <form className='auth-form' onSubmit={handleRegister}>
-        <h1>GENOAH</h1>
+        <h1 className='auth-brand'>
+          <img src='/favicon.svg' alt='' />
+          GENOAH
+        </h1>
         <h2>Create account</h2>
 
         <label htmlFor='name'>Name</label>

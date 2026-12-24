@@ -33,7 +33,10 @@ function Login({ onLogin, onShowRegister, registered, sessionExpired }) {
   return (
     <main className='auth-page'>
       <form className='auth-form' onSubmit={handleLogin}>
-        <h1>GENOAH</h1>
+        <h1 className='auth-brand'>
+          <img src='/favicon.svg' alt='' />
+          GENOAH
+        </h1>
         <h2>Sign in</h2>
 
         {sessionExpired && (
