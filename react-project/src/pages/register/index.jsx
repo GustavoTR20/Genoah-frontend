@@ -70,11 +70,11 @@ function Register({ onRegistered, onShowLogin }) {
         <input
           id='password'
           type='password'
-          placeholder='At least 15 characters'
+          placeholder='At least 6 characters'
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           autoComplete='new-password'
-          minLength={15}
+          minLength={6}
           required
         />
 
