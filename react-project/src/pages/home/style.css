@@ -1,7 +1,7 @@
 .app-layout {
   min-height: 100vh;
   display: flex;
-  background: var(--page-gradient);
+  background: var(--app-bg);
 }
 
 .sidebar {
@@ -547,15 +547,16 @@
   }
 
   .sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-    flex: none;
-    padding: 18px 16px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-    overflow: visible;
-  }
+  position: static;
+  width: 100%;
+  height: auto;
+  flex: none;
+  padding: 18px 16px;
+  background-color: var(--sidebar-bg);
+  border-right: 0;
+  border-bottom: 1px solid var(--border);
+  overflow: visible;
+}
 
   .sidebar-logo {
     margin-bottom: 0;

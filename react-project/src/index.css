@@ -12,45 +12,33 @@
   --accent: #78aaff;
   --accent-soft: #9bbfff;
 
-  --page-gradient: radial-gradient(
-    ellipse at top left,
-    #192336 0%,
-    var(--app-bg) 45%
-  );
+  --page-gradient: radial-gradient(ellipse at top left,
+      #192336 0%,
+      var(--app-bg) 45%);
 
-  --panel-gradient: radial-gradient(
-    ellipse 250px 180px at top left,
-    #1d2938 0%,
-    var(--panel-bg) 100%
-  );
+  --panel-gradient: radial-gradient(ellipse 250px 180px at top left,
+      #1d2938 0%,
+      var(--panel-bg) 100%);
 
-  --border-gradient: linear-gradient(
-    135deg,
-    #405a7a 0%,
-    var(--border) 35%
-  );
+  --border-gradient: linear-gradient(135deg,
+      #405a7a 0%,
+      var(--border) 35%);
 
   --panel-background:
     var(--panel-gradient) padding-box,
     var(--border-gradient) border-box;
 
-  --button-gradient: linear-gradient(
-    110deg,
-    var(--accent-soft),
-    #86aff7
-  );
+  --button-gradient: linear-gradient(110deg,
+      var(--accent-soft),
+      #86aff7);
 
-  --button-hover: linear-gradient(
-    110deg,
-    #b0ccff,
-    var(--accent)
-  );
+  --button-hover: linear-gradient(110deg,
+      #b0ccff,
+      var(--accent));
 
-  --nav-gradient: linear-gradient(
-    135deg,
-    #28384d,
-    #202838
-  );
+  --nav-gradient: linear-gradient(135deg,
+      #28384d,
+      #202838);
 }
 
 * {
@@ -60,10 +48,15 @@
   font-family: "Poppins", sans-serif;
 }
 
+html {
+  background-color: var(--app-bg);
+  color-scheme: dark;
+}
+
 body {
   min-height: 100vh;
   width: 100%;
-  background: var(--page-gradient);
+  background: var(--app-bg);
   color: var(--text);
 }
 
