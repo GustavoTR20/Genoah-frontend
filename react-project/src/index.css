@@ -1,10 +1,56 @@
 :root {
-  --app-bg: #0f121a;
-  --sidebar-bg: #1b1f2a;
+  --app-bg: #10141d;
+  --sidebar-bg: #161c27;
+  --panel-bg: #151b25;
+  --input-bg: #0c1018;
+  --control-bg: #202838;
   --border: #252b38;
+
   --text: #f4f7fb;
   --muted: #9ca3af;
+
   --accent: #78aaff;
+  --accent-soft: #9bbfff;
+
+  --page-gradient: radial-gradient(
+    ellipse at top left,
+    #192336 0%,
+    var(--app-bg) 45%
+  );
+
+  --panel-gradient: radial-gradient(
+    ellipse 250px 180px at top left,
+    #1d2938 0%,
+    var(--panel-bg) 100%
+  );
+
+  --border-gradient: linear-gradient(
+    135deg,
+    #405a7a 0%,
+    var(--border) 35%
+  );
+
+  --panel-background:
+    var(--panel-gradient) padding-box,
+    var(--border-gradient) border-box;
+
+  --button-gradient: linear-gradient(
+    110deg,
+    var(--accent-soft),
+    #86aff7
+  );
+
+  --button-hover: linear-gradient(
+    110deg,
+    #b0ccff,
+    var(--accent)
+  );
+
+  --nav-gradient: linear-gradient(
+    135deg,
+    #28384d,
+    #202838
+  );
 }
 
 * {
@@ -17,7 +63,7 @@
 body {
   min-height: 100vh;
   width: 100%;
-  background: var(--app-bg);
+  background: var(--page-gradient);
   color: var(--text);
 }
 

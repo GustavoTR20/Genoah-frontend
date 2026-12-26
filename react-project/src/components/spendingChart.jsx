@@ -63,13 +63,13 @@ function SpendingChart({ subscriptions }) {
               >
                 <stop
                   offset='0%'
-                  stopColor='#78aaff'
-                  stopOpacity={0.35}
+                  stopColor='var(--accent)'
+                  stopOpacity={0.24}
                 />
 
                 <stop
                   offset='100%'
-                  stopColor='#78aaff'
+                  stopColor='var(--accent)'
                   stopOpacity={0}
                 />
               </linearGradient>
@@ -105,22 +105,22 @@ function SpendingChart({ subscriptions }) {
                 'Monthly Cost'
               ]}
               contentStyle={{
-                backgroundColor: '#1b1f2a',
-                border: '1px solid #303644',
+                backgroundColor: 'var(--panel-bg)',
+                border: '1px solid var(--border)',
                 borderRadius: '10px'
               }}
               labelStyle={{
-                color: '#f4f7fb'
+                color: 'var(--text)'
               }}
               itemStyle={{
-                color: '#78aaff'
+                color: 'var(--accent)'
               }}
             />
 
             <Area
               type='monotone'
               dataKey='amount'
-              stroke='#78aaff'
+              stroke='var(--accent)'
               strokeWidth={3}
               fill='url(#spendingGradient)'
               activeDot={{ r: 5 }}

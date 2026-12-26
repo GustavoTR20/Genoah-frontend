@@ -19,13 +19,13 @@
 }
 
 .dashboard-add-button {
-  background: #9bbfff;
+  background: var(--button-gradient);
   padding: 12px 20px;
   transition: 0.2s;
 }
 
 .dashboard-add-button:hover {
-  background: var(--accent);
+  background: var(--button-hover);
 }
 
 .dashboard-summary {
@@ -38,8 +38,8 @@
 .dashboard-card {
   min-width: 0;
   min-height: 135px;
-  background: #171b25;
-  border: 1px solid var(--border);
+  background: var(--panel-background);
+  border: 1px solid transparent;
   border-radius: 14px;
   padding: 22px;
 }
@@ -75,8 +75,8 @@
   width: 100%;
   min-width: 0;
   padding: 24px;
-  background: #171b25;
-  border: 1px solid var(--border);
+  background: var(--panel-background);
+  border: 1px solid transparent;
   border-radius: 14px;
 }
 
@@ -105,9 +105,9 @@
 }
 
 .chart-filter {
-  background: #252b38;
+  background: var(--control-bg);
   color: var(--text);
-  border: 1px solid #303644;
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 12px;
   font-size: 13px;

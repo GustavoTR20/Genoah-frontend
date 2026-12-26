@@ -5,8 +5,8 @@
   justify-content: center;
   align-items: center;
   padding: 20px;
-  background: #0f121a;
-  color: #f4f7fb;
+  background: var(--page-gradient);
+  color: var(--text);
 }
 
 .auth-page .auth-form {
@@ -16,14 +16,14 @@
   max-width: 400px;
   padding: 32px;
   gap: 14px;
-  background: #1b1f2a;
-  border: 1px solid #252b38;
+  background: var(--panel-background);
+  border: 1px solid transparent;
   border-radius: 16px;
   margin: 0;
 }
 
 .auth-form h1 {
-  color: #78aaff;
+  color: var(--accent);
   text-align: center;
   font-size: 32px;
   letter-spacing: 2px;
@@ -31,7 +31,7 @@
 }
 
 .auth-form h2 {
-  color: #f4f7fb;
+  color: var(--text);
   text-align: center;
   font-size: 24px;
   margin-bottom: 20px;
@@ -39,29 +39,29 @@
 
 .auth-form label {
   font-size: 14px;
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 .auth-form input {
   width: 100%;
   padding: 14px;
-  background: #0c1018;
-  color: #f4f7fb;
-  border: 1px solid #252b38;
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 14px;
   outline: none;
 }
 
 .auth-form input:focus {
-  border-color: #78aaff;
+  border-color: var(--accent);
 }
 
 .auth-form button {
   width: 100%;
   padding: 14px;
   margin-top: 10px;
-  background: #78aaff;
+  background: var(--button-gradient);
   color: #08101d;
   border: none;
   border-radius: 10px;
@@ -97,13 +97,13 @@
   gap: 6px;
   margin-top: 10px;
   font-size: 13px;
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 .auth-page .auth-form .auth-link {
   width: auto;
   background: transparent;
-  color: #78aaff;
+  color: var(--accent);
   border: none;
   padding: 0;
   margin: 0;
